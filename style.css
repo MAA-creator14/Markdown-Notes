@@ -1,0 +1,241 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f5f5f5;
+  color: #1a1a1a;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-header {
+  background: #2d2d2d;
+  color: #fff;
+  padding: 12px 20px;
+  flex-shrink: 0;
+}
+
+.app-header h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.editor-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: #444;
+  font-size: 0.85rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s, border-color 0.12s;
+  white-space: nowrap;
+}
+
+.toolbar-btn:hover {
+  background: #f0f0f0;
+  border-color: #d0d0d0;
+}
+
+.toolbar-btn:active {
+  background: #e0e0e0;
+}
+
+.toolbar-btn code {
+  font-family: "SF Mono", "Fira Code", "Menlo", monospace;
+  font-size: 0.9rem;
+  color: #c7254e;
+}
+
+.toolbar-btn--open {
+  margin-left: auto;
+  color: #1a6bc4;
+}
+
+.toolbar-btn--open:hover {
+  background: #eaf2ff;
+  border-color: #a8c8f0;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: #ddd;
+  margin: 0 4px;
+}
+
+/* Autosave indicator */
+.autosave-indicator {
+  position: absolute;
+  bottom: 16px;
+  right: 20px;
+  padding: 4px 10px;
+  background: #2d2d2d;
+  color: #fff;
+  font-size: 0.75rem;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.autosave-indicator.visible {
+  opacity: 1;
+}
+
+/* Print button */
+.toolbar-btn--print {
+  color: #1a6bc4;
+}
+
+.toolbar-btn--print:hover {
+  background: #eaf2ff;
+  border-color: #a8c8f0;
+}
+
+/* Split panes */
+.panes {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Editor */
+.editor {
+  flex: 1;
+  padding: 20px 24px;
+  border: none;
+  border-right: 1px solid #e0e0e0;
+  outline: none;
+  resize: none;
+  font-family: "SF Mono", "Fira Code", "Menlo", Consolas, monospace;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #1a1a1a;
+  background: #ffffff;
+  tab-size: 2;
+}
+
+.editor::placeholder {
+  color: #aaa;
+}
+
+/* Preview */
+.preview {
+  flex: 1;
+  padding: 20px 28px;
+  overflow-y: auto;
+  background: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #1a1a1a;
+}
+
+.preview h1, .preview h2, .preview h3,
+.preview h4, .preview h5, .preview h6 {
+  margin: 1.2em 0 0.4em;
+  line-height: 1.3;
+}
+
+.preview p { margin: 0 0 0.8em; }
+
+.preview ul, .preview ol {
+  margin: 0 0 0.8em;
+  padding-left: 1.6em;
+}
+
+.preview blockquote {
+  margin: 0 0 0.8em;
+  padding: 0.2em 1em;
+  border-left: 3px solid #ccc;
+  color: #666;
+}
+
+.preview code {
+  font-family: "SF Mono", "Fira Code", "Menlo", Consolas, monospace;
+  font-size: 0.88em;
+  background: #f3f3f3;
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+}
+
+.preview pre {
+  background: #f3f3f3;
+  padding: 14px 16px;
+  border-radius: 5px;
+  overflow-x: auto;
+  margin: 0 0 0.8em;
+}
+
+.preview pre code {
+  background: none;
+  padding: 0;
+}
+
+.preview a { color: #1a6bc4; }
+
+.preview hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 1.5em 0;
+}
+
+/* ── Print ── */
+@media print {
+  .app-header,
+  .toolbar,
+  .editor,
+  .autosave-indicator {
+    display: none !important;
+  }
+
+  body, .app, .editor-container, .panes {
+    height: auto;
+    overflow: visible;
+  }
+
+  .preview {
+    padding: 0;
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+}
